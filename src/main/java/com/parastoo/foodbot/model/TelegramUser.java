@@ -33,7 +33,7 @@ public class TelegramUser {
     @Column(name = "pending_quantity")
     private Integer pendingQuantity;
 
-    // ===== getters & setters =====
+    private Long pendingOrderId;
 
     public Long getId() {
         return id;
@@ -85,5 +85,13 @@ public class TelegramUser {
 
     public void setPendingQuantity(Integer pendingQuantity) {
         this.pendingQuantity = pendingQuantity;
+    }
+
+    public Long getPendingOrderId() {
+        return pendingOrderId;
+    }
+
+    public void setPendingOrderId(Long pendingOrderId) {
+        this.pendingOrderId = pendingOrderId;
     }
 }

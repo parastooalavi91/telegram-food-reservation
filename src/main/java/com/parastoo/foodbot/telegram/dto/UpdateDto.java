@@ -1,4 +1,4 @@
-اذpackage com.parastoo.foodbot.telegram.dto;
+package com.parastoo.foodbot.telegram.dto;
 
 public class UpdateDto {
     private Long update_id;

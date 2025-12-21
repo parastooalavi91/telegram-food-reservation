@@ -4,8 +4,9 @@ import com.parastoo.foodbot.model.Food;
 import com.parastoo.foodbot.repository.FoodRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import java.util.Optional;
 import java.util.List;
+
 
 @Service
 public class FoodService {
@@ -28,6 +29,14 @@ public class FoodService {
         }
         return foodRepository.findByCode(code.trim())
                 .orElseThrow(() -> new IllegalArgumentException("Invalid food code: " + code));
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Food> getByCode(String code) {
+        if (code == null || code.isBlank()) {
+            return Optional.empty();
+        }
+        return foodRepository.findByCode(code.trim());
     }
 
     @Transactional(readOnly = true)

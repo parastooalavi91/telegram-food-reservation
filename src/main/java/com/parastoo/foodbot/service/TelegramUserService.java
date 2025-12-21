@@ -31,6 +31,11 @@ public class TelegramUserService {
         return telegramUserRepository.save(user);
     }
 
+    public TelegramUser getOrCreateUser(Long telegramUserId) {
+        return telegramUserRepository.findByTelegramUserId(telegramUserId)
+                .orElseThrow(() -> new IllegalArgumentException("User not found: " + telegramUserId));
+    }
+
     @Transactional
     public TelegramUser setState(TelegramUser user, UserState state) {
         user.setState(state);
@@ -54,6 +59,16 @@ public class TelegramUserService {
         user.setState(UserState.IDLE);
         user.setPendingFoodId(null);
         user.setPendingQuantity(null);
+        user.setPendingOrderId(null);
+        user.setState(UserState.IDLE);
         return telegramUserRepository.save(user);
     }
+
+    @Transactional
+    public TelegramUser setPendingOrder(TelegramUser user, Long orderId) {
+        user.setPendingOrderId(orderId);
+        user.setState(UserState.WAITING_FOR_CONFIRMATION);
+        return telegramUserRepository.save(user);
+    }
+
 }

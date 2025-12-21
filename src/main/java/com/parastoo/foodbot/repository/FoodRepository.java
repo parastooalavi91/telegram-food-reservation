@@ -9,4 +9,5 @@ import java.util.Optional;
 public interface FoodRepository extends JpaRepository<Food, Long> {
     Optional<Food> findByCode(String code);
     List<Food> findByActiveTrue();
+    boolean existsByCode(String code);
 }
